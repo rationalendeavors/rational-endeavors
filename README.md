@@ -1,6 +1,6 @@
 # Rational Endeavors
 
-This repository is the static site for Rational Endeavors LLC. Astro builds the site. GitHub Pages publishes it at https://rwev.github.io/rational-endeavors/.
+This repository is the static site for Rational Endeavors LLC. Astro builds the site. GitHub Pages publishes it at https://rationalendeavors.github.io/rational-endeavors/.
 
 ## Develop the site locally
 

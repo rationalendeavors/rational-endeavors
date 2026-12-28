@@ -1,5 +1,6 @@
 export interface Product {
   readonly number: string;
+  readonly slug: string;
   readonly name: string;
   readonly tagline: string;
   readonly summary: string;
@@ -8,7 +9,6 @@ export interface Product {
   readonly packageName: string;
   readonly icon: string;
   readonly links: {
-    readonly products: string;
     readonly overview: string;
     readonly privacy: string;
     readonly support: string;
@@ -18,6 +18,7 @@ export interface Product {
 export const products: readonly Product[] = [
   {
     number: '01',
+    slug: 'arc',
     name: 'ARC Ballistics',
     tagline: 'Offline external ballistics solver, DOPE table & reticle holdover instrument.',
     summary:
@@ -27,7 +28,6 @@ export const products: readonly Product[] = [
     packageName: 'com.arcballistics.app',
     icon: '/images/arc-icon.png',
     links: {
-      products: '/products/',
       overview: '/docs/arc-overview/',
       privacy: '/arc/privacy/',
       support: '/docs/support/',

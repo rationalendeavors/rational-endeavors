@@ -11,7 +11,7 @@ import { withBase } from '../../utils/url';
       {
         products.map((product) => (
           <li>
-            <article class="product" id={product.number === '01' ? 'arc' : undefined}>
+            <article class="product" id={product.slug}>
               <p class="product-index">{product.number}</p>
               <div class="product-main">
                 <div class="product-head">
@@ -19,7 +19,7 @@ import { withBase } from '../../utils/url';
                     src={withBase(product.icon)}
                     width="64"
                     height="64"
-                    alt={`${product.name} icon`}
+                    alt=""
                   />
                   <h2>{product.name}</h2>
                 </div>
@@ -39,7 +39,7 @@ import { withBase } from '../../utils/url';
                   </div>
                 </dl>
                 <p class="product-links">
-                  <a href={withBase(product.links.overview)}>ARC Overview</a>
+                  <a href={withBase(product.links.overview)}>Overview</a>
                   <a href={withBase(product.links.privacy)}>Privacy Policy</a>
                   <a href={withBase(product.links.support)}>Support</a>
                 </p>

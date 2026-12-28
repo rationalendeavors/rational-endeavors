@@ -5,6 +5,9 @@
   "description": "Static site for Rational Endeavors LLC.",
   "author": "Rational Endeavors LLC",
   "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

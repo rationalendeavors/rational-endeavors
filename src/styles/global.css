@@ -3,9 +3,8 @@
   --ink: #141413;
   --muted: #64635e;
   --line: #d5d3cc;
-  --accent: #ff4f17;
+  --accent: #cc3f12;
   --surface: transparent;
-  --icon-edge: transparent;
   --spectrum-1: #ff4f17;
   --spectrum-2: #d97706;
   --spectrum-3: #059669;
@@ -24,7 +23,7 @@
     --muted: #9b9a94;
     --line: #2a2a27;
     --surface: #1a1a18;
-    --icon-edge: var(--line);
+    --accent: #ff5c28;
     --spectrum-1: #ff5c28;
     --spectrum-2: #f59e0b;
     --spectrum-3: #10b981;
@@ -112,6 +111,7 @@ a:hover {
 
 .site-header nav a[aria-current="page"] {
   color: var(--ink);
+  text-decoration: underline;
 }
 
 .site-footer {
@@ -136,7 +136,6 @@ a:hover {
   align-items: flex-start;
   width: fit-content;
   max-width: 100%;
-  overflow: visible;
 }
 
 .wordmark {
@@ -145,7 +144,6 @@ a:hover {
   padding-inline-end: var(--mark-pad);
   /* Cancel the pad in layout so the scan stays on the advance width. */
   margin-inline-end: calc(var(--mark-pad) * -1);
-  overflow: visible;
   font-size: clamp(1.85rem, 12.2vw, 8rem);
   font-weight: 700;
   line-height: 0.84;
@@ -230,7 +228,6 @@ a:hover {
 
   .scan-bar {
     display: none;
-    animation: none;
   }
 }
 
@@ -239,7 +236,6 @@ a:hover {
   margin: 1rem 0 0;
   color: var(--muted);
   font-size: 0.9375rem;
-  font-weight: 400;
   letter-spacing: 0.011em;
   line-height: 1.45;
   text-wrap: pretty;
@@ -250,14 +246,20 @@ a:hover {
   margin-top: clamp(4.5rem, 11vw, 7.5rem);
 }
 
-.catalog h2 {
-  margin: 0 0 0.85rem;
+.catalog h2,
+.doc-index h2,
+.doc-category,
+.product-specs dt {
   color: var(--muted);
   font-family: var(--mono);
   font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.catalog h2 {
+  margin: 0 0 0.85rem;
 }
 
 .catalog-list,
@@ -294,7 +296,6 @@ a:hover {
   margin: 0;
   color: var(--muted);
   font-family: var(--mono);
-  font-weight: 400;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
@@ -317,7 +318,7 @@ a:hover {
 .catalog-card:focus-within .catalog-index,
 .product:hover .product-index,
 .product:focus-within .product-index {
-  color: var(--spectrum-1);
+  color: var(--accent);
 }
 
 .catalog-body,
@@ -391,8 +392,8 @@ a:hover {
 .catalog-links a:focus-visible,
 .product-links a:hover,
 .product-links a:focus-visible {
-  color: var(--spectrum-1);
-  border-bottom-color: var(--spectrum-1);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .page-title {
@@ -452,13 +453,7 @@ a:hover {
 }
 
 .product-specs dt {
-  margin: 0;
-  color: var(--muted);
-  font-family: var(--mono);
   font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .product-specs dd {
@@ -486,12 +481,6 @@ a:hover {
 .doc-index h2,
 .doc-category {
   margin: 0 0 0.45rem;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 
 .doc-index ul,
@@ -605,7 +594,6 @@ a:hover {
   padding: 0.9rem 1rem;
   border: 1px solid var(--line);
   background: var(--surface);
-  color: var(--ink);
   font-size: 0.875rem;
 }
 
@@ -669,5 +657,17 @@ a:hover {
   .product-specs > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.2rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .wordmark {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
+
+  .doc-nav a[aria-current="page"] {
+    text-decoration: underline;
   }
 }

@@ -9,7 +9,7 @@ interface Props {
 
 const { title, description = 'Rational Endeavors LLC.' } = Astro.props;
 
-const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const path = Astro.url.pathname;
 const homeHref = withBase('/');
 const productsHref = withBase('/products/');
 const docsHref = withBase('/docs/');
@@ -31,11 +31,11 @@ const docsCurrent =
     <meta name="theme-color" content="#F6F6F4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
     <title>{fullTitle}</title>
-    <!--
+    {/*
       Google Search Console verification.
       Paste the meta tag from Search Console here, then redeploy.
       <meta name="google-site-verification" content="TOKEN" />
-    -->
+    */}
   </head>
   <body>
     <header class="site-header">

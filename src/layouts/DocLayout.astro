@@ -12,8 +12,6 @@ interface Props {
 const { doc } = Astro.props;
 const { Content } = await render(doc);
 const groups = await getDocGroups();
-const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
-const privacyHref = withBase('/arc/privacy/');
 ---
 
 <BaseLayout title={doc.data.title} description={doc.data.description}>
@@ -26,8 +24,7 @@ const privacyHref = withBase('/arc/privacy/');
             <ul>
               {group.entries.map((entry) => {
                 const href = withBase(`/docs/${entry.id}/`);
-                const active =
-                  path === href || (entry.id === 'arc-privacy-policy' && path === privacyHref);
+                const active = entry.id === doc.id;
                 return (
                   <li>
                     <a href={href} aria-current={active ? 'page' : undefined}>

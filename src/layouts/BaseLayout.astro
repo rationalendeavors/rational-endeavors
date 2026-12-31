@@ -17,8 +17,8 @@ const fullTitle = title === 'Rational Endeavors' ? title : `${title} — Rationa
 
 const homeCurrent = path === homeHref ? 'page' : undefined;
 const productsCurrent = path.startsWith(productsHref) ? 'page' : undefined;
-const docsCurrent =
-  path.startsWith(docsHref) || path.startsWith(withBase('/arc/')) ? 'page' : undefined;
+const docsPaths = [docsHref, ...['/arc/', '/slate/', '/metered/'].map(withBase)];
+const docsCurrent = docsPaths.some((href) => path.startsWith(href)) ? 'page' : undefined;
 ---
 
 <!doctype html>

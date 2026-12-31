@@ -7,7 +7,7 @@ Rules for coding agents. See [README.md](README.md) to run, build, and deploy th
 | Path                              | Content                                            |
 |-----------------------------------|----------------------------------------------------|
 | `src/pages/`                      | Routes: home, products, docs hub, doc pages        |
-| `src/pages/arc/privacy/`          | Second route for the ARC privacy policy            |
+| `src/pages/<slug>/privacy/`       | Second route for each product privacy policy       |
 | `src/layouts/BaseLayout.astro`    | `<head>`, header navigation, footer                |
 | `src/layouts/DocLayout.astro`     | Document sidebar, `updated` date, Markdown content |
 | `src/content/docs/`               | Markdown documents                                 |
@@ -40,9 +40,8 @@ Rules for coding agents. See [README.md](README.md) to run, build, and deploy th
 2. Set `slug`. It is the anchor id of the product on `/products/`.
 3. Set `links.overview`, `links.privacy`, and `links.support`.
 4. Put the icon in `public/images/`. Set `icon` to `/images/<file>`.
-5. In `src/pages/index.astro`:
-   - If the product is not offline, change the code that prints `· Offline` for each product.
-   - Add the product to the `description` metadata.
+5. Set `network`. The home page prints it after the platform. Use `Offline` only if it is true for the product.
+6. Add the product to the `description` metadata in `src/pages/index.astro`.
 
 ## Add a document
 
@@ -60,14 +59,17 @@ Follow [Add a document](README.md#add-a-document).
 2. To use `/docs/<id>/` only, set `links.privacy` to that route. Stop here.
 3. To add a `/<slug>/privacy/` route, create `src/pages/<slug>/privacy/index.astro`. Copy the ARC route file and change the document id.
 4. Set `links.privacy` to the new route.
-5. Update `docsCurrent` in `BaseLayout.astro`. It matches only `/docs/` and `/arc/`.
+5. Update `docsCurrent` in `BaseLayout.astro`. It matches only `/docs/`, `/arc/`, `/slate/`, and `/metered/`.
 
-The ARC policy has two live routes. Keep both:
+Each product policy has two live routes. Keep both:
 
-- `/arc/privacy/`
-- `/docs/arc-privacy-policy/`
+| Product | Product route       | Document route                  |
+|---------|---------------------|---------------------------------|
+| ARC     | `/arc/privacy/`     | `/docs/arc-privacy-policy/`     |
+| Slate   | `/slate/privacy/`   | `/docs/slate-privacy-policy/`   |
+| METERED | `/metered/privacy/` | `/docs/metered-privacy-policy/` |
 
-`src/pages/arc/privacy/index.astro` reads the id `arc-privacy-policy`. If you rename the file, the build fails. Do not use relative links in a document that two routes serve, such as this one. They resolve differently on each route.
+`src/pages/<slug>/privacy/index.astro` reads the id `<slug>-privacy-policy`. If you rename the file, the build fails. Do not use relative links in a document that two routes serve, such as these. They resolve differently on each route.
 
 ## Develop and deploy
 
@@ -84,8 +86,14 @@ The ARC policy has two live routes. Keep both:
    - `/docs/`
    - `/docs/arc-overview/`
    - `/docs/arc-privacy-policy/`
+   - `/docs/slate-overview/`
+   - `/docs/slate-privacy-policy/`
+   - `/docs/metered-overview/`
+   - `/docs/metered-privacy-policy/`
    - `/docs/support/`
    - `/arc/privacy/`
+   - `/slate/privacy/`
+   - `/metered/privacy/`
    - each route that you added
 3. Run `grep -rl '<script' dist --include='*.html'`. Expect no output.
 4. Make sure that internal links resolve.

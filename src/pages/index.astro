@@ -6,7 +6,7 @@ import { withBase } from '../utils/url';
 
 <BaseLayout
   title="Rational Endeavors"
-  description="Rational Endeavors LLC. ARC Ballistics and product documentation."
+  description="Rational Endeavors LLC. ARC Ballistics, Slate, METERED, and product documentation."
 >
   <section class="hero">
     <div class="hero-mark">
@@ -27,7 +27,7 @@ import { withBase } from '../utils/url';
             <div class="catalog-body">
               <h3 class="catalog-name">{product.name}</h3>
               <p class="catalog-tagline">{product.tagline}</p>
-              <p class="catalog-meta">{product.platform} · Offline</p>
+              <p class="catalog-meta">{product.platform} · {product.network}</p>
               <ul class="catalog-links">
                 <li>
                   <a href={withBase('/products/')}>Products</a>
